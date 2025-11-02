@@ -1,0 +1,278 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.main-panel {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar {
+    flex: 1;
+    background-color: #222;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.player-controls, .scoring-section, .meter-section {
+    background-color: #282828;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+input[type="text"], input[type="number"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #f0f0f0;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #1DB954; /* Cor do Spotify */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #1ED760;
+}
+
+#player-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 */
+    background-color: #000;
+}
+
+#player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#start-analysis {
+    background-color: #1DB954;
+}
+#stop-analysis {
+    background-color: #d9534f;
+}
+#stop-analysis:hover {
+    background-color: #c9302c;
+}
+
+#score-display {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #1ED760;
+    margin-left: auto;
+}
+
+.meter-section progress {
+    width: 100%;
+    height: 25px;
+    border: none;
+    border-radius: 4px;
+}
+.meter-section progress::-webkit-progress-bar {
+    background-color: #444;
+    border-radius: 4px;
+}
+.meter-section progress::-webkit-progress-value {
+    background-color: #1ED760;
+    border-radius: 4px;
+    transition: width 0.1s;
+}
+
+.saved-links {
+    background-color: #282828;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.saved-links ul, .sidebar ol {
+    list-style: none;
+    padding: 0;
+}
+
+.saved-links li, .sidebar li {
+    background-color: #333;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar li {
+    font-size: 1.1em;
+}
+
+.sidebar li span {
+    font-weight: bold;
+    color: #1DB954;
+}
+
+.saved-links li button {
+    background-color: #555;
+    font-size: 0.8em;
+    padding: 5px 8px;
+}
+
+#clear-hall {
+    background-color: #d9534f;
+    width: 100%;
+    margin-top: 10px;
+}
+#clear-hall:hover {
+    background-color: #c9302c;
+}
+
+/* ===== ESTILOS PARA O MODAL E FOGOS ===== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Começa escondido */
+    display: none; 
+}
+
+.modal-content {
+    background: #282828;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden; /* Para os fogos não saírem */
+    border: 2px solid #1DB954;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content h2 {
+    color: #1ED760;
+    margin-top: 0;
+    font-size: 2em;
+}
+
+.modal-content h3 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+.modal-content input[type="text"] {
+    display: block;
+    width: 90%;
+    margin: 15px auto;
+    padding: 10px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #f0f0f0;
+    border-radius: 4px;
+}
+
+.modal-content button {
+    width: 95%;
+    padding: 10px 15px;
+    background-color: #1DB954;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.modal-content button:hover {
+    background-color: #1ED760;
+}
+
+
+/* --- Animação dos Fogos --- */
+#fireworks-container {
+    display: none; /* Escondido por padrão */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Permite clicar através dele */
+}
+        
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: burst 1.5s ease-out 0s 1 forwards;
+}
+
+.firework::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: -10px;
+    width: 25px;
+    height: 25px;
+    display: block;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    opacity: 0;
+    animation: flash 1s ease-out 0s 1 forwards;
+}
+
+.firework:nth-child(1) { left: 20%; top: 30%; animation-delay: 0.2s; background: #FFD700; }
+.firework:nth-child(1)::before { border-color: #FFD700; animation-delay: 0.2s; }
+
+.firework:nth-child(2) { left: 80%; top: 50%; animation-delay: 0.7s; background: #1E90FF; }
+.firework:nth-child(2)::before { border-color: #1E90FF; animation-delay: 0.7s; }
+
+.firework:nth-child(3) { left: 50%; top: 70%; animation-delay: 1.2s; background: #FF4500; }
+.firework:nth-child(3)::before { border-color: #FF4500; animation-delay: 1.2s; }
+
+@keyframes burst {
+    0% { transform: scale(0); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.8; }
+    100% { transform: scale(3.5); opacity: 0; }
+}
+        
+@keyframes flash {
+    0% { transform: scale(0); opacity: 1; }
+    70% { transform: scale(2.5); opacity: 0.5; }
+    100% { transform: scale(4); opacity: 0; }
+}

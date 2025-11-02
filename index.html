@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Karaokê</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-panel">
+            <h2>🎤 Karaokê PC/TV 🎤</h2>
+            
+            <div class="player-controls">
+                <input type="text" id="youtube-url" placeholder="Cole a URL do YouTube aqui (use links de karaokê!)">
+                <button id="load-video">Carregar Vídeo</button>
+            </div>
+
+            <div id="player-container">
+                <div id="player"></div>
+            </div>
+
+            <div class="scoring-section">
+                <h3>Análise de Voz (Beta)</h3>
+                <button id="start-analysis">▶️ Iniciar Análise</button>
+                <button id="stop-analysis">⏹️ Finalizar e Ver Nota</button>
+                <span id="score-display">Sua Nota: --</span>
+            </div>
+            
+            <div class="meter-section">
+                <label for="volume-meter">Nível da Voz:</label>
+                <progress id="volume-meter" value="0" max="100"></progress>
+            </div>
+
+            <div class="saved-links">
+                <h3>Músicas Salvas</h3>
+                <button id="save-link">Salvar Link Atual</button>
+                <ul id="links-list"></ul>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <h3>🏆 Hall da Fama (Top 10) 🏆</h3>
+            <ol id="hall-of-fame"></ol>
+            <button id="clear-hall">Limpar Hall</button>
+        </aside>
+    </div>
+
+    <div id="congrats-modal" class="modal-overlay">
+        <div class="modal-content">
+            
+            <div id="fireworks-container">
+                <div class="firework"></div>
+                <div class="firework"></div>
+                <div class="firework"></div>
+            </div>
+
+            <h2>Parabéns!</h2>
+            <h3 id="modal-score-text">Sua nota: 0.0</h3>
+            <p>Digite seu nome para salvar no Hall da Fama:</p>
+            <input type="text" id="modal-player-name" placeholder="Seu nome">
+            <button id="modal-save-score">Salvar Pontuação</button>
+        </div>
+    </div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
